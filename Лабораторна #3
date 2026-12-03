@@ -1,0 +1,164 @@
+
+catalog = {
+    1: {"name": "Автомат з Основи програмування", "price": 1250.50, "stock": 1},
+    2: {"name": "готові практичні без смс та регістрації", "price": 100.00, "stock": 9},
+    3: {"name": "Енергетик MONSTER", "price": 82.00, "stock": 99},
+    4: {"name": "Скоречені пари", "price": 1250.75, "stock": 5}
+}
+
+cart = []
+
+format_price = lambda price: f"{price:.2f} грн"
+calc_total = lambda: sum(catalog[i]["price"] for i in cart)
+
+
+# ДИВИТИСЯ КАТАЛОГ)))))
+def show_catalog():
+    print("\n--- Каталог товарів ---")
+
+    for i in catalog:
+        print(f"{i}. {catalog[i]['name']} - {format_price(catalog[i]['price'])}")
+
+
+# ПЛЮСУЄМ ТОВАР
+def add_to_cart():
+    show_catalog()
+
+    try:
+        item = int(input("\nВведіть номер товару: "))
+
+        if item in catalog:
+            if cart.count(item) < catalog[item]["stock"]:
+                cart.append(item)
+                print("Товар додано до кошика!")
+            else:
+                print("Немає товару на складі.")
+        else:
+            print("Такого товару немає.")
+
+    except ValueError:
+        print("Потрібно ввести число.")
+
+
+# МІНУСУЄМО ТОВАР
+def remove_from_cart():
+    if len(cart) == 0:
+        print("Кошик пустий.")
+        return
+
+    print("\n Ваш кошик ")
+
+    for item in set(cart):
+        print(f"{item}. {catalog[item]['name']} - {cart.count(item)} шт.")
+
+    try:
+        item = int(input("\nВведіть номер товару: "))
+
+        if item in cart:
+            cart.remove(item)
+            print("Товар видалено.")
+        else:
+            print("Такого товару немає в кошику.")
+
+    except ValueError:
+        print("Потрібно ввести число.")
+
+
+# ДИВИМСЯ КОШИК
+def show_cart():
+    if len(cart) == 0:
+        print("Кошик порожній.")
+        return
+
+    print("\n Ваш кошик ")
+
+    for item in set(cart):
+        count = cart.count(item)
+        price = catalog[item]["price"] * count
+
+        print(f"{catalog[item]['name']} x{count} - {format_price(price)}")
+
+    print("Разом:", format_price(calc_total()))
+
+
+# Покупка товарів
+def buy():
+    if len(cart) == 0:
+        print("Кошик порожній.")
+        return
+
+    print("Сума покупки:", format_price(calc_total()))
+
+    answer = input("Підтвердити покупку? (1 - так, 0 - ні): ")
+
+    if answer == "1":
+        for item in cart:
+            catalog[item]["stock"] -= 1
+
+        cart.clear()
+        print("Купівля Успішна!")
+
+    else:
+        print("Купівлю скасовано.")
+
+
+# АДМИНКА
+def admin():
+    password = input("Введіть пароль: ")
+
+    if password == "admin":
+        print("\n--- Залишки товарів ---")
+
+        for item in catalog:
+            print(f"{catalog[item]['name']} - {catalog[item]['stock']} шт.")
+
+    else:
+        print("Неправильний пароль.")
+
+
+# Головне меню
+def main():
+    while True:
+        print("\n МІНІ-МАГАЗИН")
+        print("1. Переглянути каталог")
+        print("2. Додати товар у кошик")
+        print("3. Видалити товар з кошика")
+        print("4. Переглянути кошик")
+        print("5. Купити товари")
+        print("6. Увійти як адміністратор")
+        print("0. Вихід")
+
+        choice = input("\nВаш вибір: ")
+
+        if choice == "1":
+            show_catalog()
+
+        elif choice == "2":
+            add_to_cart()
+
+        elif choice == "3":
+            remove_from_cart()
+
+        elif choice == "4":
+            show_cart()
+
+        elif choice == "5":
+            buy()
+
+        elif choice == "6":
+            admin()
+
+        elif choice == "0":
+            print("До побачення!")
+            break
+
+        else:
+            print("Подумай краще.")
+
+
+main()
+
+
+
+
+
